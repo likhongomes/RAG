@@ -3,11 +3,11 @@
 To run this program, follow these steps:
 1. Clone the repository to your local machine using the command:
    ```
-   git clone <repository_url>
+   git clone git@github.com:likhongomes/RAG.git
    ```
 2. Navigate to the project directory:
    ```
-   cd <project_directory>
+   cd RAG
    ```
 3. Install the required dependencies using uv:
    ```
