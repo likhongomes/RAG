@@ -2,13 +2,16 @@ import requests
 import numpy as np
 from pathlib import Path
 from neo4j import GraphDatabase
+import os
 
 URI = "http://localhost:7474"
 OLLAMA = 'http://localhost:11434'
 EMBED_MODEL = "nomic-embed-text"
 CHAT_MODEL = "qwen3:4b-instruct"
 
-drive = GraphDatabase.driver("bolt://localhost:/7687", auth=("neo4j","mypassword123"))
+drive = GraphDatabase.driver("bolt://localhost:/7687", 
+                             auth=(os.environ["NEO4J_USERNAME"],
+                                   os.environ["NEO4J_PASSWORD"]))
 
 def embed(texts):
     r = requests.post(f"{OLLAMA}/api/embed", json={"model":EMBED_MODEL, "input": texts})
