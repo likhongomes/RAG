@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.9"
 dependencies = [
+    "dotenv>=0.9.9",
     "neo4j>=5.28.8",
     "numpy>=2.0.2",
     "requests>=2.32.5",
